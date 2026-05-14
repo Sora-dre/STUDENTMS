@@ -81,7 +81,32 @@ def open_regwin():
 
     Button(reg_win, text="Register", width=15, bg="green", fg="white", command=register).pack(pady=10)
 
+def login():
+    username = entry_uname_login.get()
+    password = entry_login_password.get()
 
+    if username == "" or password == "":
+        messagebox.showerror("Error", "All fields are required")
+        return
+    
+    try:
+        with open("user.txt", "r") as file:
+            for line in file:
+                stored_uname, stored_email, stored_pass = line.strip().split(", ")
+
+                if username == stored_uname and password == stored_pass:
+                        messagebox.showinfo("Success", "Login Successful")
+                        #home_page(username)
+                        return
+
+        messagebox.showerror("Error", "Details does not match")
+        entry_uname_login.delete(0, END)
+        entry_login_password.delete(0, END)
+
+
+                
+    except FileNotFoundError:
+        messagebox.showerror("Error", "No data found")
 
 #Log in page
 root = Tk()
