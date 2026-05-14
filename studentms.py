@@ -90,7 +90,7 @@ def login():
         return
     
     try:
-        with open("user.txt", "r") as file:
+        with open("user.txt") as file:
             for line in file:
                 stored_uname, stored_email, stored_pass = line.strip().split(", ")
 
